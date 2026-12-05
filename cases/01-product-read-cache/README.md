@@ -185,14 +185,14 @@ public void replaceLocal(Long id, long version) {
 
 | 시나리오 이름 (`@DisplayName`) | 검증 내용 | 파일 링크 |
 | --- | --- | --- |
-| `0016 로컬에 있으면 Redis를 읽지 않는다` | 로컬 캐시 적중 시 Redis 조회와 히카리 커넥션 획득이 0회인지 확인 | [`LocalProductScenariosTest.java`](tests/LocalProductScenariosTest.java) |
-| `0016 같은 상품을 동시에 조회하면 아래 단계에는 한 번만 묻는다` | 가상 스레드 50개가 동시에 같은 상품을 조회할 때 Redis 미스가 1회만 증가하는지 확인 | [`LocalProductScenariosTest.java`](tests/LocalProductScenariosTest.java) |
-| `0016 30초가 지나면 로컬 값이 만료된다` | 가짜 시계(`FakeTicker`)로 31초를 진행시킨 뒤 새 가격이 반환되는지 확인 | [`LocalProductScenariosTest.java`](tests/LocalProductScenariosTest.java) |
-| `0026 이벤트가 오면 Redis에 새 값이 들어간다` | 상품 수정 후 아웃박스 페이로드가 도착하면 Redis 캐시가 버전 2·새 가격으로 갱신되는지 확인 | [`KafkaRefreshScenariosTest.java`](tests/KafkaRefreshScenariosTest.java) |
-| `0026 조회 경로도 버전 비교로 채워 옛 값이 새 값을 덮지 않는다` | Redis에 버전 5가 있을 때 버전 1 쓰기가 거절되고 버전 5가 유지되는지 확인 | [`KafkaRefreshScenariosTest.java`](tests/KafkaRefreshScenariosTest.java) |
-| `0026 DB에 아직 새 버전이 없으면 다시 하고 끝내 DLT로 보낸다` | DB 버전보다 높은 이벤트 수신 시 재시도 후 실패 메시지 격리 토픽(DLT, Dead Letter Topic)으로 이동하는지 확인 | [`KafkaRefreshScenariosTest.java`](tests/KafkaRefreshScenariosTest.java) |
+| `로컬에 있으면 Redis를 읽지 않는다` | 로컬 캐시 적중 시 Redis 조회와 히카리 커넥션 획득이 0회인지 확인 | [`LocalProductScenariosTest.java`](tests/LocalProductScenariosTest.java) |
+| `같은 상품을 동시에 조회하면 아래 단계에는 한 번만 묻는다` | 가상 스레드 50개가 동시에 같은 상품을 조회할 때 Redis 미스가 1회만 증가하는지 확인 | [`LocalProductScenariosTest.java`](tests/LocalProductScenariosTest.java) |
+| `30초가 지나면 로컬 값이 만료된다` | 가짜 시계(`FakeTicker`)로 31초를 진행시킨 뒤 새 가격이 반환되는지 확인 | [`LocalProductScenariosTest.java`](tests/LocalProductScenariosTest.java) |
+| `이벤트가 오면 Redis에 새 값이 들어간다` | 상품 수정 후 아웃박스 페이로드가 도착하면 Redis 캐시가 버전 2·새 가격으로 갱신되는지 확인 | [`KafkaRefreshScenariosTest.java`](tests/KafkaRefreshScenariosTest.java) |
+| `조회 경로도 버전 비교로 채워 옛 값이 새 값을 덮지 않는다` | Redis에 버전 5가 있을 때 버전 1 쓰기가 거절되고 버전 5가 유지되는지 확인 | [`KafkaRefreshScenariosTest.java`](tests/KafkaRefreshScenariosTest.java) |
+| `DB에 아직 새 버전이 없으면 다시 하고 끝내 DLT로 보낸다` | DB 버전보다 높은 이벤트 수신 시 재시도 후 실패 메시지 격리 토픽(DLT, Dead Letter Topic)으로 이동하는지 확인 | [`KafkaRefreshScenariosTest.java`](tests/KafkaRefreshScenariosTest.java) |
 | `같은 상품에 수정 두 건이 겹쳐도 Redis와 DB 값이 같다` | 프록시로 읽기 직후 스레드를 멈춰 동시 수정 경합을 재현하고, 늦은 수정이 409로 거절돼 DB·Redis가 모두 v2(3,000원)로 일치하는지 확인 | [`ConcurrentUpdateRaceTest.java`](tests/ConcurrentUpdateRaceTest.java) |
-| `0027 Redis가 멈추면 서킷이 열려 바로 DB로 가고, 돌아오면 닫힌다` | Redis 컨테이너 일시 정지(`pause`) 시 서킷이 `OPEN`으로 바뀌어 100ms 안에 DB 응답을 주고, 복구 뒤 `CLOSED`로 돌아오는지 확인 | [`RedisCircuitScenariosTest.java`](tests/RedisCircuitScenariosTest.java) |
+| `Redis가 멈추면 서킷이 열려 바로 DB로 가고, 돌아오면 닫힌다` | Redis 컨테이너 일시 정지(`pause`) 시 서킷이 `OPEN`으로 바뀌어 100ms 안에 DB 응답을 주고, 복구 뒤 `CLOSED`로 돌아오는지 확인 | [`RedisCircuitScenariosTest.java`](tests/RedisCircuitScenariosTest.java) |
 
 핵심 명세 시나리오(Gherkin)는 다음과 같다.
 

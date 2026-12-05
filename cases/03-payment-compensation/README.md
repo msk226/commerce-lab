@@ -148,14 +148,14 @@ public Voiding voidOrder(Long orderId) {
 
 | 시나리오 이름 (`@DisplayName`) | 검증 내용 | 파일 링크 |
 | --- | --- | --- |
-| `0019 결제가 거절되면 FAILED이고 재고와 쿠폰이 돌아온다` | PG 거절(402) 시 주문이 롤백돼 사라지지 않고 `FAILED`로 남으며 차감한 재고·쿠폰이 복구되는지 확인 | [`SplitOrderScenariosTest.java`](tests/SplitOrderScenariosTest.java) |
-| `0019 결제 응답이 사라지면 PENDING으로 두고 202로 응답한다` | PG가 `503 RESPONSE_LOST`를 반환할 때 재고를 유지한 채 `202`와 `PENDING` 상태를 돌려주는지 확인 | [`SplitOrderScenariosTest.java`](tests/SplitOrderScenariosTest.java) |
-| `0020 PG가 승인했던 주문은 PAID가 된다` | 생성 후 31초 지난 `PENDING` 주문에 대해 PG가 기존 승인(`409 PAYMENT_ALREADY_APPROVED`)을 알리면 `PAID`와 결제 ID가 기록되는지 확인 | [`RecoveryScenariosTest.java`](tests/RecoveryScenariosTest.java) |
-| `0020 PG에 결제가 없는 주문은 FAILED가 되고 재고가 돌아온다` | PG가 `VOIDED`로 응답하면 주문이 `FAILED`로 바뀌고 확보했던 재고(+1)와 쿠폰이 반환되는지 확인 | [`RecoveryScenariosTest.java`](tests/RecoveryScenariosTest.java) |
-| `0020 만든 지 30초가 안 된 주문은 건드리지 않는다` | 진행 중인 정상 결제와 부딪치지 않도록 생성 10초 된 `PENDING` 주문은 복구 대상에서 제외되는지 확인 | [`RecoveryScenariosTest.java`](tests/RecoveryScenariosTest.java) |
-| `0021 같은 주문 ID로 동시에 승인해도 결제는 하나다` | 10개 스레드가 같은 주문 ID로 동시에 승인을 요청해도 결제 행이 1개만 생성되고 동일한 결제 ID가 반환되는지 확인 | [`IdempotencyScenariosTest.java`](tests/IdempotencyScenariosTest.java) |
-| `0021 승인과 막기가 동시에 와도 결제 행은 하나다` | 승인과 `void` 요청 10건을 동시에 보낼 때 유니크 제약으로 결제 행이 1개(`APPROVED` 또는 `VOIDED`)로만 수렴하는지 확인 | [`IdempotencyScenariosTest.java`](tests/IdempotencyScenariosTest.java) |
-| `0021 응답 유실은 승인을 남긴다` | 유실률 100% 설정에서 첫 요청은 `503 RESPONSE_LOST`를 받지만 DB에는 `APPROVED`가 남고 재요청 시 `200`으로 기존 결제를 돌려주는지 확인 | [`LostResponsePaymentTest.java`](tests/LostResponsePaymentTest.java) |
+| `결제가 거절되면 FAILED이고 재고와 쿠폰이 돌아온다` | PG 거절(402) 시 주문이 롤백돼 사라지지 않고 `FAILED`로 남으며 차감한 재고·쿠폰이 복구되는지 확인 | [`SplitOrderScenariosTest.java`](tests/SplitOrderScenariosTest.java) |
+| `결제 응답이 사라지면 PENDING으로 두고 202로 응답한다` | PG가 `503 RESPONSE_LOST`를 반환할 때 재고를 유지한 채 `202`와 `PENDING` 상태를 돌려주는지 확인 | [`SplitOrderScenariosTest.java`](tests/SplitOrderScenariosTest.java) |
+| `PG가 승인했던 주문은 PAID가 된다` | 생성 후 31초 지난 `PENDING` 주문에 대해 PG가 기존 승인(`409 PAYMENT_ALREADY_APPROVED`)을 알리면 `PAID`와 결제 ID가 기록되는지 확인 | [`RecoveryScenariosTest.java`](tests/RecoveryScenariosTest.java) |
+| `PG에 결제가 없는 주문은 FAILED가 되고 재고가 돌아온다` | PG가 `VOIDED`로 응답하면 주문이 `FAILED`로 바뀌고 확보했던 재고(+1)와 쿠폰이 반환되는지 확인 | [`RecoveryScenariosTest.java`](tests/RecoveryScenariosTest.java) |
+| `만든 지 30초가 안 된 주문은 건드리지 않는다` | 진행 중인 정상 결제와 부딪치지 않도록 생성 10초 된 `PENDING` 주문은 복구 대상에서 제외되는지 확인 | [`RecoveryScenariosTest.java`](tests/RecoveryScenariosTest.java) |
+| `같은 주문 ID로 동시에 승인해도 결제는 하나다` | 10개 스레드가 같은 주문 ID로 동시에 승인을 요청해도 결제 행이 1개만 생성되고 동일한 결제 ID가 반환되는지 확인 | [`IdempotencyScenariosTest.java`](tests/IdempotencyScenariosTest.java) |
+| `승인과 막기가 동시에 와도 결제 행은 하나다` | 승인과 `void` 요청 10건을 동시에 보낼 때 유니크 제약으로 결제 행이 1개(`APPROVED` 또는 `VOIDED`)로만 수렴하는지 확인 | [`IdempotencyScenariosTest.java`](tests/IdempotencyScenariosTest.java) |
+| `응답 유실은 승인을 남긴다` | 유실률 100% 설정에서 첫 요청은 `503 RESPONSE_LOST`를 받지만 DB에는 `APPROVED`가 남고 재요청 시 `200`으로 기존 결제를 돌려주는지 확인 | [`LostResponsePaymentTest.java`](tests/LostResponsePaymentTest.java) |
 
 핵심 명세 시나리오(Gherkin)는 다음과 같다.
 

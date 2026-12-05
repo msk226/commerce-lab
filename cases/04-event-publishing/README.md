@@ -150,14 +150,14 @@ Boolean applied = transaction.execute(status -> {
 
 | 시나리오 이름 (`@DisplayName`) | 검증 내용 | 파일 링크 |
 | --- | --- | --- |
-| `0022 아웃박스는 상품 변경과 함께 커밋된다` | 가격 변경 시 같은 트랜잭션으로 `outbox` 행이 버전 2·새 가격 페이로드로 저장되는지 확인 | [`OutboxScenariosTest.java`](tests/OutboxScenariosTest.java) |
-| `0022 롤백된 트랜잭션은 아웃박스 행도 남기지 않는다` | 수정 트랜잭션을 강제 롤백했을 때 `outbox` 행이 0개인지 확인해 유령 이벤트 원천 차단 검증 | [`OutboxScenariosTest.java`](tests/OutboxScenariosTest.java) |
+| `아웃박스는 상품 변경과 함께 커밋된다` | 가격 변경 시 같은 트랜잭션으로 `outbox` 행이 버전 2·새 가격 페이로드로 저장되는지 확인 | [`OutboxScenariosTest.java`](tests/OutboxScenariosTest.java) |
+| `롤백된 트랜잭션은 아웃박스 행도 남기지 않는다` | 수정 트랜잭션을 강제 롤백했을 때 `outbox` 행이 0개인지 확인해 유령 이벤트 원천 차단 검증 | [`OutboxScenariosTest.java`](tests/OutboxScenariosTest.java) |
 | `locked: 브로커 응답을 기다리는 동안 새 아웃박스 INSERT가 간격 잠금에 막힌다 (지금까지의 문제 재현)` | 가짜 브로커 응답을 붙잡아 둔 상태에서 `locked` 릴레이 실행 중 새 아웃박스 `INSERT`가 잠금 대기 타임아웃으로 막히는 현상 재현 | [`OutboxRelayModesTest.java`](tests/OutboxRelayModesTest.java) |
 | `claim: 브로커 응답을 기다리는 동안 새 INSERT가 들어가고, 보낸 행은 claimed_at·sent_at이 남는다` | `claim` 모드에서는 브로커 대기 중에도 새 아웃박스 `INSERT`가 즉시 성공하는지 확인 | [`OutboxRelayModesTest.java`](tests/OutboxRelayModesTest.java) |
-| `0022 cdc면 아웃박스에 적기만 하고 릴레이는 돌지 않는다` | `cdc` 설정 시 `KafkaTemplate`과 `OutboxRelay` 빈이 등록되지 않고 `outbox` 행만 기록되는지 확인 | [`CdcPublishTest.java`](tests/CdcPublishTest.java) |
-| `0023 중복 거르기를 켜면 같은 이벤트는 한 번만 반영한다` | 같은 이벤트를 두 번 발행했을 때 수신 기록은 2행이지만 `applied_event` 반영은 1행뿐인지 확인 | [`DedupeConsumerTest.java`](tests/DedupeConsumerTest.java) |
-| `0023 더 낮은 버전은 반영하지 않는다` | 버전 3 반영 뒤 버전 2 이벤트가 늦게 도착해도 `product_state`의 버전(3)과 가격이 유지되는지 확인 | [`DedupeConsumerTest.java`](tests/DedupeConsumerTest.java) |
-| `0023 계속 실패하는 이벤트는 처음 한 번과 재시도 세 번 시도한 뒤 DLT로 간다` | 실패 상품 이벤트가 총 4회 시도 후 `.dlt` 토픽으로 이동하고 다른 상품 이벤트 소비를 막지 않는지 확인 | [`DedupeConsumerTest.java`](tests/DedupeConsumerTest.java) |
+| `cdc면 아웃박스에 적기만 하고 릴레이는 돌지 않는다` | `cdc` 설정 시 `KafkaTemplate`과 `OutboxRelay` 빈이 등록되지 않고 `outbox` 행만 기록되는지 확인 | [`CdcPublishTest.java`](tests/CdcPublishTest.java) |
+| `중복 거르기를 켜면 같은 이벤트는 한 번만 반영한다` | 같은 이벤트를 두 번 발행했을 때 수신 기록은 2행이지만 `applied_event` 반영은 1행뿐인지 확인 | [`DedupeConsumerTest.java`](tests/DedupeConsumerTest.java) |
+| `더 낮은 버전은 반영하지 않는다` | 버전 3 반영 뒤 버전 2 이벤트가 늦게 도착해도 `product_state`의 버전(3)과 가격이 유지되는지 확인 | [`DedupeConsumerTest.java`](tests/DedupeConsumerTest.java) |
+| `계속 실패하는 이벤트는 처음 한 번과 재시도 세 번 시도한 뒤 DLT로 간다` | 실패 상품 이벤트가 총 4회 시도 후 `.dlt` 토픽으로 이동하고 다른 상품 이벤트 소비를 막지 않는지 확인 | [`DedupeConsumerTest.java`](tests/DedupeConsumerTest.java) |
 
 핵심 명세 시나리오(Gherkin)는 다음과 같다.
 
