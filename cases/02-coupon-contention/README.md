@@ -141,12 +141,12 @@ return 1
 
 | 시나리오 이름 (`@DisplayName`) | 검증 내용 | 파일 링크 |
 | --- | --- | --- |
-| `0017 수량보다 많은 사용자가 동시에 요청한다` | 쿠폰 100장에 200명이 동시 요청할 때 정확한 단계들에서 201 응답 100건·409 매진 100건·DB 발급 행 100개가 일치하는지 확인 | [`OrderScenariosTest.java`](tests/OrderScenariosTest.java), [`PessimisticOrderScenariosTest.java`](tests/PessimisticOrderScenariosTest.java) |
-| `0017 같은 사용자가 동시에 여러 번 요청한다` | 한 사용자가 10번 동시 요청할 때 201 응답 1건과 `COUPON_ALREADY_ISSUED` 9건으로 중복 발급이 0건인지 확인 | [`OrderScenariosTest.java`](tests/OrderScenariosTest.java) |
-| `0018 재고보다 많은 주문이 동시에 들어온다` | 재고 20개에 50명이 동시 주문할 때 남은 재고 0개 이상과 `초기 재고 - 남은 재고 = PAID 수량` 불변식을 확인 | [`OrderScenariosTest.java`](tests/OrderScenariosTest.java) |
-| `0017 낙관적 락 재시도를 다 쓰면 503으로 응답한다` | Hibernate `StatementInspector`로 매 시도마다 버전을 올려 충돌을 강제하고, 재시도 소진 시 `503 CONFLICT_RETRY_EXHAUSTED`와 발급 0건을 확인 | [`OptimisticConflictTest.java`](tests/OptimisticConflictTest.java) |
-| `0017 Redis를 통과했지만 DB 쓰기가 실패하면 Redis를 되돌린다` | `coupon_issue` `INSERT` 실패를 주입했을 때 보상 스크립트가 실행돼 Redis 잔여 수량(100)과 사용자 집합이 원복되는지 확인 | [`RedisOrderScenariosTest.java`](tests/RedisOrderScenariosTest.java) |
-| `0017 Redis가 응답하지 않으면 DB로 넘어가지 않고 거절한다` | Redis 컨테이너 일시 정지 중 요청이 DB로 우회하지 않고 `503 CONTENTION_BACKEND_UNAVAILABLE`로 거절되는지 확인 | [`RedisOrderScenariosTest.java`](tests/RedisOrderScenariosTest.java) |
+| `수량보다 많은 사용자가 동시에 요청한다` | 쿠폰 100장에 200명이 동시 요청할 때 정확한 단계들에서 201 응답 100건·409 매진 100건·DB 발급 행 100개가 일치하는지 확인 | [`OrderScenariosTest.java`](tests/OrderScenariosTest.java), [`PessimisticOrderScenariosTest.java`](tests/PessimisticOrderScenariosTest.java) |
+| `같은 사용자가 동시에 여러 번 요청한다` | 한 사용자가 10번 동시 요청할 때 201 응답 1건과 `COUPON_ALREADY_ISSUED` 9건으로 중복 발급이 0건인지 확인 | [`OrderScenariosTest.java`](tests/OrderScenariosTest.java) |
+| `재고보다 많은 주문이 동시에 들어온다` | 재고 20개에 50명이 동시 주문할 때 남은 재고 0개 이상과 `초기 재고 - 남은 재고 = PAID 수량` 불변식을 확인 | [`OrderScenariosTest.java`](tests/OrderScenariosTest.java) |
+| `낙관적 락 재시도를 다 쓰면 503으로 응답한다` | Hibernate `StatementInspector`로 매 시도마다 버전을 올려 충돌을 강제하고, 재시도 소진 시 `503 CONFLICT_RETRY_EXHAUSTED`와 발급 0건을 확인 | [`OptimisticConflictTest.java`](tests/OptimisticConflictTest.java) |
+| `Redis를 통과했지만 DB 쓰기가 실패하면 Redis를 되돌린다` | `coupon_issue` `INSERT` 실패를 주입했을 때 보상 스크립트가 실행돼 Redis 잔여 수량(100)과 사용자 집합이 원복되는지 확인 | [`RedisOrderScenariosTest.java`](tests/RedisOrderScenariosTest.java) |
+| `Redis가 응답하지 않으면 DB로 넘어가지 않고 거절한다` | Redis 컨테이너 일시 정지 중 요청이 DB로 우회하지 않고 `503 CONTENTION_BACKEND_UNAVAILABLE`로 거절되는지 확인 | [`RedisOrderScenariosTest.java`](tests/RedisOrderScenariosTest.java) |
 
 핵심 명세 시나리오(Gherkin)는 다음과 같다.
 
